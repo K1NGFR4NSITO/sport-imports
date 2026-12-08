@@ -1,0 +1,64 @@
+# Fotos livianas automáticas
+# Cada vez que subes fotos o cambias index.html, GitHub crea solo la versión liviana
+# de las fotos nuevas (carpeta media/mini) y la guarda con el mensaje
+# "Fotos livianas automáticas". Tarda 1 o 2 minutos. No tienes que hacer nada.
+# Lo que hace está explicado en herramientas/fotos_livianas.py.
+name: Fotos livianas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para guardar las fotos livianas
+  pages: write      # para volver a publicar la página después
+
+concurrency:
+  group: fotos-livianas
+  cancel-in-progress: false
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Instalar Pillow
+        run: pip install --disable-pip-version-check --quiet "pillow>=11"
+
+      - name: Crear fotos livianas
+        run: python herramientas/fotos_livianas.py
+
+      - name: Guardar cambios
+        id: guardar
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No hay fotos nuevas: nada que guardar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fotos livianas automáticas"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "publicar=si" >> "$GITHUB_OUTPUT"
+
+      # Lo que guarda este proceso no vuelve a publicar la página por sí solo,
+      # así que se le pide a GitHub Pages que la publique de nuevo.
+      - name: Publicar la página de nuevo
+        if: steps.guardar.outputs.publicar == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null \
+            && echo "Página en camino de publicarse." \
+            || echo "No se pudo pedir la publicación ahora; las fotos livianas salen con tu próximo cambio."
