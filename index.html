@@ -183,21 +183,56 @@ html.intro-on .rise,html.intro-on .hero-bg img{animation:none;opacity:0}
    ========================================================= */
 .promos{background:#000;color:#f5f5f7;padding:8px 0 clamp(56px,8vw,96px)}
 .promos .sec-title{color:#f5f5f7}
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,560px);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:26px max(20px,calc((100% - var(--maxw)) / 2)) 6px;scroll-padding-inline:max(20px,calc((100% - var(--maxw)) / 2))}
+/* Carrusel: una tarjeta al centro y las vecinas asomando a los lados */
+.shelf{--card:min(78vw,400px);position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:var(--card);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:16px calc((100% - var(--card)) / 2) 4px}
 .shelf::-webkit-scrollbar{display:none}
-.shelf>*{scroll-snap-align:start}
-@media (min-width:900px){.promos .shelf{grid-auto-columns:calc((min(100vw - 40px,var(--maxw)) - 16px) / 2)}}
-.promo{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:28px;background:#111;color:#fff;aspect-ratio:4/3.3;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
-@media (min-width:900px){.promo{aspect-ratio:16/10.5}}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
-.promo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.82) 100%)}
-@media (hover:hover){.promo:hover img{transform:scale(1.05)}}
-.promo-txt{position:absolute;left:24px;right:24px;bottom:22px}
+.shelf>*{scroll-snap-align:center;scroll-snap-stop:always}
+@media (min-width:900px){.shelf{--card:min(980px,100vw - 200px);gap:20px;padding-top:24px}}
+.promo{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;background:#161617;color:#f5f5f7;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset;transition:opacity .6s var(--ease)}
+.carrusel-on .promo:not(.on){opacity:.42}
+.promo-media{position:relative;flex:none;aspect-ratio:4/5;overflow:hidden;background:#1d1d1f}
+.promo-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+@media (hover:hover){.promo:hover .promo-media img{transform:scale(1.04)}}
+.promo-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 22px}
+.promo-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .promo .eyebrow{color:var(--neon);font-size:12px}
-.promo h3{font-size:clamp(26px,3.3vw,36px);line-height:1.08;font-weight:700;letter-spacing:-.028em;margin:6px 0 14px}
-.promo-cta{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:9px 16px;border-radius:980px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .25s}
+.promo h3{font-size:clamp(24px,3.2vw,44px);line-height:1.06;font-weight:700;letter-spacing:-.03em}
+.promo-txt{font-size:15px;line-height:1.45;color:#a1a1a6;margin-bottom:12px}
+.promo-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font-size:15px;font-weight:600;padding:10px 18px;border-radius:980px;background:#f5f5f7;color:#1d1d1f;transition:background-color .25s,transform .25s var(--ease)}
 .promo-cta svg{width:14px;height:14px}
-.promo:hover .promo-cta{background:rgba(255,255,255,.26)}
+.promo:hover .promo-cta{background:#fff}
+.promo:active .promo-cta{transform:scale(.97)}
+@media (min-width:900px){
+  .promo{flex-direction:row}
+  .promo-media{flex:0 0 45%}
+  .promo-body{justify-content:center;gap:12px;padding:44px 56px}
+  .promo-top{flex-direction:row;align-items:center;gap:10px}
+  .promo-txt{font-size:17px;margin-bottom:8px}
+  .promo-cta{margin-top:8px}
+}
+/* Cuenta regresiva ("Faltan 3 días") */
+.promo-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:980px;font-size:12px;font-weight:600;line-height:1.4;color:#00181a;background:var(--neon)}
+.promo-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:latido 1.6s ease-in-out infinite}
+.promo-pill.ya{color:#f5f5f7;background:rgba(255,255,255,.16)}
+.promo-pill.ya::before{animation:none}
+.promo-pill:empty{display:none}
+@keyframes latido{50%{opacity:.2}}
+/* Puntos y pausa del carrusel */
+.promo-ctrl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px}
+.pdots{display:flex;align-items:center;padding:0 8px;border-radius:980px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.pdot{display:grid;place-items:center;height:44px;padding:0 5px}
+.pdot span{position:relative;display:block;width:8px;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.38);transition:width .45s var(--ease)}
+.pdot.on span{width:34px}
+.pdot span::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#f5f5f7;transform:scaleX(0);transform-origin:left center}
+.pdot.on span::after{transform:none}
+.promo-ctrl.playing .pdot.on.run span::after{animation:llenar var(--t,5.5s) linear both}
+@keyframes llenar{from{transform:scaleX(0)}to{transform:none}}
+.pplay{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#f5f5f7;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:background-color .25s}
+.pplay:hover{background:rgba(255,255,255,.2)}
+.pplay svg{width:15px;height:15px}
+.promo-ctrl .i-play,.promo-ctrl.playing .i-pause{display:block}
+.promo-ctrl .i-pause,.promo-ctrl.playing .i-play{display:none}
+html.intro-on .promo-ctrl{display:none}
 
 /* =========================================================
    CATÁLOGO
@@ -219,6 +254,9 @@ html.intro-on .rise,html.intro-on .hero-bg img{animation:none;opacity:0}
 .producto{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease);-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.producto:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(0,0,0,.12)}}
 .producto>img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;background:#ececf0}
+/* brillo suave mientras la foto carga (se quita solo al terminar) */
+.fotos-js .producto:not(.foto-ok)::before{content:"";position:absolute;left:0;top:0;z-index:1;width:100%;aspect-ratio:4/5;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-100%);animation:brillo 1.5s var(--ease) infinite}
+@keyframes brillo{to{transform:translateX(100%)}}
 .p-info{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-areas:"marca marca" "titulo titulo" "precio colores" "tallas tallas";align-content:start;column-gap:8px;padding:13px 14px 16px}
 @media (min-width:740px){.p-info{padding:16px 18px 20px}}
 .p-marca{grid-area:marca;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
@@ -280,7 +318,11 @@ html.intro-on .rise,html.intro-on .hero-bg img{animation:none;opacity:0}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;outline:0}
 .gal-track::-webkit-scrollbar{display:none}
 .gal-item{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/5;background:var(--bg2)}
+.gal-item{position:relative}
 .gal-item img{width:100%;height:100%;object-fit:cover}
+.gal-item .ph,.gal-item .full{position:absolute;inset:0}
+.gal-item .full{opacity:0;transition:opacity .45s var(--ease)}
+.gal-item .full.ok{opacity:1}
 .gal-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .gal-dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.6);box-shadow:0 0 0 .5px rgba(0,0,0,.12);transition:width .3s var(--ease),background-color .3s}
 .gal-dots i.on{width:20px;background:#fff}
@@ -343,17 +385,6 @@ html.intro-on .rise,html.intro-on .hero-bg img{animation:none;opacity:0}
 .mini-brand{margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .mini-name{font-size:14px;font-weight:600;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mini-price{font-size:14px;color:var(--ink2);margin-top:2px}
-
-/* Página de promoción (#/promo) */
-.promo-page{max-width:820px}
-.promo-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:26px 0}
-.promo-item{background:var(--bg2);border-radius:22px;overflow:hidden}
-.promo-item img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.promo-item figcaption{padding:14px 16px 18px;display:grid;gap:2px}
-.promo-item span{font-size:14px;color:var(--ink2)}
-.promo-inc{font-size:19px;font-weight:600;margin-bottom:6px}
-.promo-list{list-style:disc;margin:0 0 18px 20px;color:#424245}
-.promo-note{background:#fff8e6;border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:15px}
 
 /* Barra de compra fija (celular) */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08);transform:translateY(110%);transition:transform .45s var(--ease)}
@@ -513,6 +544,16 @@ html.intro-on .wa-float,body.in-pdp .wa-float{opacity:0;pointer-events:none;tran
       <a href="#/" data-scroll="catalogo" data-nav="">Novedades</a>
       <!-- Las marcas se agregan solas según los productos -->
       <a href="#/" data-scroll="como-comprar" data-nav="como">Cómo comprar</a>
+      <!-- OPCIONES DEL MENÚ ANTERIOR: desactivadas porque todavía no hay productos marcados para ellas
+           (antes llevaban a una búsqueda vacía). Para activar una, sácala de este comentario y marca
+           los productos que correspondan, por ejemplo:  data-tags="best seller"  (también sirven
+           "nuevo lanzamiento", "restock", "sale" y "mujer"). En la compu caben 2 o 3 opciones más.
+      <a href="#/buscar/nuevo%20lanzamiento">Nuevo lanzamiento</a>
+      <a href="#/buscar/best%20seller">Best Sellers</a>
+      <a href="#/buscar/restock">Restock</a>
+      <a href="#/buscar/sale">SALE % OFF</a>
+      <a href="#/buscar/mujer">Para mujer</a>
+      -->
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="btnSearch" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="searchPanel">
@@ -553,6 +594,13 @@ html.intro-on .wa-float,body.in-pdp .wa-float{opacity:0;pointer-events:none;tran
     <a class="m-big" href="#/" data-scroll="catalogo" style="--i:0">Novedades</a>
     <a class="m-big" href="#/favorites" style="--i:1">Favoritos</a>
     <a class="m-big" href="#/" data-scroll="como-comprar" style="--i:2">Cómo comprar</a>
+    <!-- OPCIONES DEL MENÚ ANTERIOR (desactivadas; se activan igual que en la barra de arriba).
+    <a class="m-big" href="#/buscar/nuevo%20lanzamiento" style="--i:2">Nuevo lanzamiento</a>
+    <a class="m-big" href="#/buscar/best%20seller" style="--i:2">Best Sellers</a>
+    <a class="m-big" href="#/buscar/restock" style="--i:2">Restock</a>
+    <a class="m-big" href="#/buscar/sale" style="--i:2">SALE % OFF</a>
+    <a class="m-big" href="#/buscar/mujer" style="--i:2">Para mujer</a>
+    -->
     <h4 style="--i:3">Marcas</h4>
     <div id="menuBrands"></div>
     <h4 style="--i:8">Categorías</h4>
@@ -586,38 +634,70 @@ html.intro-on .wa-float,body.in-pdp .wa-float{opacity:0;pointer-events:none;tran
     </div>
   </section>
 
-  <!-- ============================ LO NUEVO ============================
-       Banners de colecciones. Para agregar otro, copia un bloque <a class="promo">...</a>
-       y cambia la imagen, los textos y el enlace. -->
-  <section class="promos" id="promos">
+  <!-- ============================ LO NUEVO (carrusel) ============================
+       Cada anuncio es un bloque <a class="promo"> … </a> y el orden de los bloques es el
+       orden del carrusel. Para agregar otro, copia un bloque completo y cambia la imagen,
+       los textos y el enlace. Para quitar uno, bórralo (o enciérralo en un comentario).
+         · Imágenes verticales 4:5 (por ejemplo 864 x 1080). Van en la carpeta media.
+         · Cuenta regresiva: <span class="promo-pill" data-fecha="2026-12-11"></span>
+           muestra sola "Faltan 3 días", "Mañana", "Hoy" y después "Ya disponible".
+         · WhatsApp con mensaje listo: href="https://wa.me/59170661091" data-wa-msg="tu mensaje"
+         · Una colección: href="#/collection/cbum" (el mismo data-collection de los productos)
+         · Una búsqueda:  href="#/buscar/batman" -->
+  <section class="promos" id="promos" aria-label="Lo nuevo">
     <div class="wrap"><h2 class="sec-title reveal">Lo nuevo.</h2></div>
     <div class="shelf intro-defer" id="promoShelf">
 
-      <a class="promo" href="#/collection/frazetta">
-        <picture>
-          <source srcset="media/frazetta.webp" type="image/webp">
-          <img src="frazetta.png" alt="Gymshark x Frazetta" loading="lazy" decoding="async">
-        </picture>
-        <div class="promo-txt">
-          <p class="eyebrow">Nueva colección</p>
-          <h3>Gymshark × Frazetta</h3>
-          <span class="promo-cta">Ver colección <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      <!-- 1) YoungLA x Batman: sale el viernes 11 de diciembre (reservas por WhatsApp) -->
+      <a class="promo" href="https://wa.me/59170661091" data-wa-msg="Hola! Quiero reservar prendas de la nueva colección YoungLA x Batman (sale el viernes 11 de diciembre).">
+        <div class="promo-media">
+          <picture>
+            <source type="image/webp" srcset="media/promo-batman-640.webp 640w, media/promo-batman.webp 864w" sizes="(min-width: 900px) 440px, 78vw">
+            <img src="media/promo-batman.jpg" alt="Póster de YoungLA x Batman: New Drop Preview" width="864" height="1080" decoding="async">
+          </picture>
+        </div>
+        <div class="promo-body">
+          <p class="promo-top"><span class="eyebrow">Nueva colección</span><span class="promo-pill" data-fecha="2026-12-11"></span></p>
+          <h3>YoungLA × Batman</h3>
+          <p class="promo-txt">Sale el viernes 11 de diciembre. Reserva tus prendas y asegura tu talla antes de que se agoten.</p>
+          <span class="promo-cta">Reserva tus prendas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </div>
       </a>
 
-      <a class="promo" href="https://wa.me/59170661091" data-wa-msg="Hola! Quiero que me avisen cuando llegue la colección YoungLA x Naruto.">
-        <picture>
-          <source srcset="media/naruto.webp" type="image/webp">
-          <img src="naruto.png" alt="YoungLA x Naruto" loading="lazy" decoding="async">
-        </picture>
-        <div class="promo-txt">
-          <p class="eyebrow">Muy pronto</p>
-          <h3>YoungLA × Naruto</h3>
-          <span class="promo-cta">Avísame por WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      <!-- 2) Cargos Gymshark x David Laid: vuelven el lunes 14 de diciembre -->
+      <a class="promo" href="https://wa.me/59170661091" data-wa-msg="Hola! Quiero reservar los cargos Gymshark x David Laid que salen el lunes 14 de diciembre.">
+        <div class="promo-media">
+          <picture>
+            <source type="image/webp" srcset="media/promo-davidlaid-640.webp 640w, media/promo-davidlaid.webp 864w" sizes="(min-width: 900px) 440px, 78vw">
+            <img src="media/promo-davidlaid.jpg" alt="Póster de los cargos Gymshark x David Laid: vuelven el lunes 14 de diciembre, corte recto y corte clásico" width="864" height="1080" decoding="async">
+          </picture>
+        </div>
+        <div class="promo-body">
+          <p class="promo-top"><span class="eyebrow">Vuelven</span><span class="promo-pill" data-fecha="2026-12-14"></span></p>
+          <h3>Cargos Gymshark × David Laid</h3>
+          <p class="promo-txt">Los más pedidos vuelven el lunes 14 de diciembre, en corte recto (oversized) y clásico (regular).</p>
+          <span class="promo-cta">Reserva el tuyo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <!-- 3) Últimos artículos de Gymshark x CBUM (siempre al final) -->
+      <a class="promo" href="#/collection/cbum">
+        <div class="promo-media">
+          <picture>
+            <source type="image/webp" srcset="media/promo-cbum-640.webp 640w, media/promo-cbum.webp 776w" sizes="(min-width: 900px) 440px, 78vw">
+            <img src="media/promo-cbum.jpg" alt="Póster de Gymshark x CBUM: Unfinished" width="776" height="970" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="promo-body">
+          <p class="promo-top"><span class="eyebrow">Últimas unidades</span></p>
+          <h3>Gymshark × CBUM</h3>
+          <p class="promo-txt">Últimos artículos de la colaboración con Chris Bumstead.</p>
+          <span class="promo-cta">Ver los últimos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </div>
       </a>
 
     </div>
+    <div class="promo-ctrl" id="promoCtrl" hidden></div>
   </section>
 
   <!-- ============================ CATÁLOGO ============================ -->
@@ -628,6 +708,61 @@ html.intro-on .wa-float,body.in-pdp .wa-float{opacity:0;pointer-events:none;tran
     </div>
     <div class="chips-bar"><nav class="chips" id="chips" aria-label="Filtrar por marca o categoría"></nav></div>
     <div class="wrap">
+      <script>
+      /* Fotos livianas: si una foto tiene su versión liviana en media/mini, la tarjeta usa esa
+         (pesa 3 a 5 veces menos). Se arma sola: no hay que tocar nada aquí. */
+      (function () {
+        var M = ["belcastjacket.jpeg","belcastjacket2.jpeg","belcastjacket3.jpeg","cbumjacket.jpeg","cbumjacket2.jpeg","cbumjacket3.jpeg","cbumjacket4.jpeg","cbumjersey.jpeg","cbumjersey2.jpeg","cbumjersey3.jpeg","cbumjersey4.jpeg","crestjogger.jpeg","crestjogger2.jpeg","crestjogger3.jpeg","devantlongamatista.jpeg","devantlongamatista2.jpeg","devantlongblack.jpeg","devantlongblack2.jpeg","devantlongblue.jpeg","devantlongblue2.jpeg","devantshirtamatista.jpeg","devantshirtamatista2.jpeg","devantshirtblack.jpeg","devantshirtblack2.jpeg","devanttankamatista.jpeg","devanttankamatista2.jpeg","devanttankamatista3.jpeg","devanttankblack.jpeg","devanttankblack2.jpeg","heritagewashedshirt.jpeg","heritagewashedshirt2.jpeg","powercrew.jpeg","powercrew2.jpeg","powercrew3.jpeg","powercrew4.jpeg","powerwordmarkblack.jpeg","powerwordmarkblack2.jpeg","tacticalbackpack.jpeg","tacticalbackpack2.jpeg","tacticalbackpack3.jpeg","tacticalbackpack4.jpeg","eternalembroidered.jpeg","eternalembroidered2.jpeg","eternalembroidered3.jpeg","formeblue.jpeg","formeblue2.jpeg","formeblue3.jpeg","formevino.jpeg","formevino2.jpeg","hellapocketjean.jpeg","hellapocketjean2.jpeg","joggerinmortal.jpeg","joggerinmortalgris.jpeg","pantsbatman.jpeg","pantsbatman2.jpeg","pantsbatman3.jpeg","bdarmorblue.jpeg","bdarmorblue2.jpeg","bdarmorblue3.jpeg","bdarmorblue4.jpeg","bdarmorred.jpeg","bdarmorred2.jpeg","bdlava.jpeg","bdlava2.jpeg","bdlava3.jpeg","bdnova.jpeg","bdnova2.jpeg","bdnova3.jpeg","bdredw.jpeg","bdvenom.jpeg","bdvenom2.jpeg","doomtech.jpeg","doomtech2.jpeg","doomtech4.jpeg","doomtech5.jpeg","doomtechred.jpeg","doomtechred2.jpeg","joggerglgray.jpeg","joggerglgray2.jpeg","joggerglgray3.jpeg","goldcompression1.jpeg","goldcompression2.jpeg","revengepants.jpeg","revengepants2.jpeg","trackfoundation.jpeg","trackfoundation2.jpeg","vipershirt.jpeg","vipershirt2.jpeg","vipershirt3.jpeg","minibagred.jpeg","minibagred2.jpeg","minibagred3.jpeg","minibagred4.jpeg","minibagrosa.jpeg","minibagrosa2.jpeg","minibagrosa3.jpeg","hoodieyu1.jpeg","hoodieyu2.jpeg","hoodieyu3.jpeg","powerjogger1.jpeg","powerwjogger2.jpeg","powerwjogger3.jpeg","powerjogger4.jpeg","powerjogger5.jpeg","powerjogger6.jpeg","geozip1.jpeg","geozip2.jpeg","geozip3.jpeg","geozip4.jpeg","hoodiebatman.jpeg","hoodiebatman1.jpeg","hoodiebatman3.jpeg","hoodiebatman4.jpeg","crestsweatshirt1.jpeg","crestsweatshirt2.jpeg","crestsweatshirt3.jpeg","crestsweatshirt4.jpeg","onyxv5.jpeg","forme.jpeg","forme1.jpeg","sbs.jpeg","sbs2.jpeg","sbs3.jpeg","sbs4.jpeg","supermanlongblue.jpeg","supermanlongblue2.jpeg","supermanlongblue3.jpeg","supermanlong.jpeg","warriorred.jpeg","supermantank.jpeg","supermantank2.jpeg","apex.jpeg","apexy2.jpeg","btd1.jpeg","btd.jpeg","sbl.jpeg","sbl2.jpeg","sbl3.jpeg","sbl4.jpeg","sb.jpeg","sb2.jpeg","sb3.jpeg","sb4.jpeg","sb5.jpeg","belcastc1.jpeg","belcastc2.jpeg","belcastc3.jpeg","supermannew.jpeg","darkwave1.jpeg","darkwave2.jpeg","darkwave3.jpeg","harempants.jpeg","harempants2.jpeg","harempants3.jpeg","pantbatman.jpeg","pantbatmanback.jpeg","pantbatmanlateral.jpeg","pantbatmanblack.jpeg","pantbatmandetails.jpeg","hugetees.jpeg","hugetees2.jpeg","throwbaggyjogger.jpeg","jerseygy.jpeg","jerseygy2.jpeg","jerseygy3.jpeg","jerseygy4.jpeg","jerseygy5.jpeg","shadow1.jpeg","shadow2.jpeg","shadow3.jpeg","shadow4.jpeg","minibagp.jpeg","minibagp2.jpeg","minibagp3.jpeg","minibagp4.jpeg","strapsweats.jpeg","strapsweats2.jpeg","baselblue.jpeg","baselblue2.jpeg","baselblue3.jpeg","baselblue4.jpeg","baseblue.jpeg","baseblue2.jpeg","baseblue3.jpeg","baseblue4.jpeg","hellagrey.jpeg","hellablack.jpeg","hellablackback.jpeg","batmanover.jpeg","batmanoverback.jpeg","cherryblossom.jpeg","cherryblossom2.jpeg","frazettahoodie.jpeg","frazettahoodie2.jpeg","frazettashirtblue.jpeg","frazettashirtred.jpeg","frazettashirtred2.jpeg","frazettashirtblue2.jpeg","bctw.jpeg","bctb.jpeg","bctgra.jpeg","bctg.jpeg","bclw.jpeg","bclb.jpeg","bclg.jpeg","bclgre.jpeg","Primejoggers1.jpeg","Primejoggers2.jpeg","immortaljogger.jpeg","immortaljogger2.jpeg","Primehoodie.jpeg","Primehoodie2.jpeg","Primehoodie3.jpeg","Powerjogger.jpeg","Powerjogger2.jpeg","Powerjogger3.jpeg","Washedshirt.jpeg","Washedshirt2.jpeg","Washedhoodie.jpeg","Washedhoodie2.jpeg","Apex1.jpeg","Apex2.jpeg","david.jpeg","davidfront.jpeg","davidlateral.jpeg","Minibolsita.jpeg","Minibolsita2.jpeg","Minibolsita3.jpeg","Minibolsita4.jpeg","g1.jpeg","g2.jpeg","g3.jpeg","elementbaselayerlongsleeveblack.jpeg","elementbaselayerlongsleevewhite.jpeg","elementbaselayerlongsleevegray.jpeg","elementbaselayerlongsleevegreen.jpeg","elementbaselayerlongsleevebrown.jpeg","y1.jpeg","y2.jpeg","y3.jpeg","y4.jpeg","warriorcompressionteesblue.jpeg","warriorcompressionteesblack.jpeg","warriorcompressionteesgray.jpeg","warriorcompressionteespurple.jpeg","supermancompressionteesred.jpeg","supermancompressionteesblack.jpeg","supermancompressionteesblue.jpeg","supermancompressionteespurple.jpeg","supermangraphictees1.jpeg","supermangraphictees2.jpeg","supermangraphictees3.jpeg","supermangraphictees4.jpeg","supermangraphictees5.jpeg","cresthoodie.jpeg","cresthoodieback.jpeg","global.jpeg","globalback.jpeg","powerblack.jpeg","powerblackfront.jpeg","powerred.jpeg","powerceleste.jpeg","powergray.jpeg","powergreen.jpeg","powerwhite.jpeg","powergraydark.jpeg","shadowseamless.jpeg","shadowseamlessback.jpeg","gcr.jpeg","gcrb.jpeg","grc.jpeg","gcg.jpeg","gcb.jpeg"], S = {}, i;
+        for (i = 0; i < M.length; i++) S[M[i]] = 1;
+        var raiz = document.documentElement;
+        raiz.className += ' fotos-js';
+        // Cuando la foto de una tarjeta termina de cargar se quita el brillo de "cargando"
+        function lista(img) { var c = img.closest && img.closest('.producto'); if (c) c.classList.add('foto-ok'); }
+        document.addEventListener('load', function (e) {
+          var img = e.target;
+          if (img && img.tagName === 'IMG' && img.hasAttribute('data-img')) lista(img);
+        }, true);
+        var mini = window.fotoMini = function (src) {
+          return src && S[src] ? 'media/mini/' + src.replace(/\.[^.\/]+$/, '') + '.webp' : '';
+        };
+        window.ponerFoto = function (img, src) {
+          img.setAttribute('data-orig', src);
+          img.removeAttribute('data-reintento');
+          img.setAttribute('src', mini(src) || src);
+        };
+        // Si una foto falla: la liviana se cambia por la original y la original se reintenta 2 veces.
+        document.addEventListener('error', function (e) {
+          var img = e.target, o = img && img.getAttribute && img.getAttribute('data-orig');
+          if (!o || img.tagName !== 'IMG') return;
+          var actual = img.getAttribute('src') || '';
+          if (actual.indexOf('media/mini/') === 0) { img.setAttribute('src', o); return; }
+          var n = +(img.getAttribute('data-reintento') || 0);
+          if (n >= 2) { lista(img); return; }
+          img.setAttribute('data-reintento', n + 1);
+          setTimeout(function () { img.setAttribute('src', o + (o.indexOf('?') < 0 ? '?' : '&') + 'r=' + (n + 1)); }, 2500 * (n + 1));
+        }, true);
+        if (!window.MutationObserver) return;
+        function cambiar(img) {
+          if (img.hasAttribute('data-orig') || !img.hasAttribute('data-img')) return;
+          var o = img.getAttribute('src') || '', m = mini(o);
+          img.setAttribute('data-orig', o);
+          if (m) img.setAttribute('src', m);
+        }
+        var mo = new MutationObserver(function (cambios) {
+          for (var a = 0; a < cambios.length; a++) {
+            var nodos = cambios[a].addedNodes;
+            for (var b = 0; b < nodos.length; b++) {
+              var n = nodos[b];
+              if (n.nodeType !== 1) continue;
+              if (n.tagName === 'IMG') cambiar(n);
+              else { var l = n.getElementsByTagName('img'); for (var c = 0; c < l.length; c++) cambiar(l[c]); }
+            }
+          }
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { mo.takeRecords(); mo.disconnect(); });
+      })();
+      </script>
       <div class="producto-lista intro-defer">
 
 <!-- =====================================================================
@@ -641,6 +776,10 @@ html.intro-on .wa-float,body.in-pdp .wa-float{opacity:0;pointer-events:none;tran
        · Las fotos extra van dentro de <template class="gallery"> … </template>
          (así no se descargan hasta que el cliente abre el producto).
        · La marca y la categoría (poleras, joggers, compresión…) se detectan solas.
+       · Etiquetas:      data-tags="best seller, nuevo lanzamiento" (sirven para el buscador
+         y para las opciones del menú que están comentadas).
+       · Fotos: si cambias una foto, súbela con un nombre nuevo. Las fotos que ya estaban
+         tienen una versión liviana en media/mini; las nuevas funcionan igual (solo pesan más).
 
   <div class="producto" data-brand="gymshark" data-collection="power" data-wa="59170661091">
     <img src="foto-principal.jpeg" data-img loading="lazy" decoding="async" alt="Nombre del producto">
@@ -3066,6 +3205,10 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
   const waLink = (msg, num) => 'https://wa.me/' + (num || WHATSAPP) + (msg ? '?text=' + encodeURIComponent(msg) : '');
   const nombreMarca = k => MARCAS[k] || cap(k);
   const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+  // Fotos livianas (media/mini). Si no hay versión liviana, se usa la foto original.
+  const fotoMini = window.fotoMini || (() => '');
+  const ponerFoto = window.ponerFoto || ((img, src) => { img.src = src; });
+  const imgLigera = (src, extra) => `<img src="${esc(fotoMini(src) || src)}" data-orig="${esc(src)}" ${extra}>`;
 
   const ICON = {
     wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>',
@@ -3100,7 +3243,7 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
     const priceEl = $('.price', card);
     const descEl = $('.p-desc', card);
     const mainImg = $('img[data-img]', card) || $('img', card);
-    const mainSrc = mainImg ? (mainImg.getAttribute('src') || '') : '';
+    const mainSrc = mainImg ? (mainImg.getAttribute('data-orig') || mainImg.getAttribute('src') || '') : '';
     const colors = $$('.variantes .var', card).map((b, j) => ({
       el: b, i: j,
       label: (b.getAttribute('aria-label') || '').trim(),
@@ -3133,6 +3276,7 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
   }
 
   const products = $$('.producto', list).map(leer);
+  products.forEach(p => { if (p.mainImg && p.mainImg.complete && p.mainImg.naturalWidth) p.card.classList.add('foto-ok'); });
   const bySlug = new Map();
   products.forEach(p => {
     // Link fijo de cada producto (no cambia aunque agregues productos nuevos arriba).
@@ -3143,7 +3287,7 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
     bySlug.set(s, p);
     p.card.dataset.slug = s;
     p.hay = ' ' + norm([
-      p.fullTitle, p.brandName, p.brandKey, p.collection,
+      p.fullTitle, p.brandName, p.brandKey, p.collection, p.card.dataset.tags || '',
       p.colors.map(c => c.label).join(' '),
       p.cats.map(id => CAT[id].nombre + ' ' + CAT[id].extra).join(' ')
     ].join(' ')) + ' ';
@@ -3216,7 +3360,7 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
         e.preventDefault();
         e.stopPropagation();
         if (col.soldOut) return;
-        if (col.img && p.mainImg) p.mainImg.src = col.img;
+        if (col.img && p.mainImg) ponerFoto(p.mainImg, col.img);
         p.colors.forEach(x => x.el.classList.toggle('selected', x === col));
       });
     });
@@ -3387,19 +3531,23 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
       history.replaceState(null, '', '#/');
       return route();
     }
-    if (h === '#/promo') {
-      if (view === 'shop') scrollMem[listKey] = window.scrollY;
-      verPromo();
-      firstRoute = false;
-      return;
-    }
     const desdeFicha = view === 'detail';
+    const dec = t => { try { return decodeURIComponent(t); } catch (e) { return t; } };
     state.brand = state.cat = state.collection = null;
     state.favs = false;
-    if ((m = h.match(/^#\/marca\/([^/?#]+)/))) state.brand = decodeURIComponent(m[1]).toLowerCase();
-    else if ((m = h.match(/^#\/categoria\/([^/?#]+)/))) state.cat = decodeURIComponent(m[1]);
-    else if ((m = h.match(/^#\/collection\/([^/?#]+)/))) state.collection = decodeURIComponent(m[1]).toLowerCase();
+    let q = '';
+    if ((m = h.match(/^#\/marca\/([^/?#]+)/))) state.brand = dec(m[1]).toLowerCase();
+    else if ((m = h.match(/^#\/categoria\/([^/?#]+)/))) state.cat = dec(m[1]);
+    else if ((m = h.match(/^#\/collection\/([^/?#]+)/))) state.collection = dec(m[1]).toLowerCase();
     else if (/^#\/favorit/.test(h)) state.favs = true;
+    else if ((m = h.match(/^#\/buscar\/(.*)$/))) q = dec(m[1]).replace(/\+/g, ' ').trim();
+    else if (h !== '#/' && h !== '#') {
+      // Links viejos o que ya no existen (por ejemplo #/promo): llevan al inicio de la tienda.
+      history.replaceState(null, '', '#/');
+      return route();
+    }
+    state.q = q;
+    if (searchInput.value.trim() !== q) searchInput.value = q;
     listKey = h === '#' ? '#/' : h;
     state.showSold = !!soldMem[listKey];
     verTienda();
@@ -3448,7 +3596,7 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
       (col && q.collection.toLowerCase() === col ? 3 : 0) - (q.soldOut ? 6 : 0);
     return products.filter(q => q !== p).map(q => [puntos(q), q]).sort((a, b) => b[0] - a[0] || a[1].i - b[1].i).slice(0, 10).map(x => x[1]);
   }
-  const miniCard = q => `<a class="mini${q.soldOut ? ' agotado' : ''}" href="#/product/${q.slug}"><div class="mini-img"><img src="${esc(q.mainSrc)}" alt="" loading="lazy" decoding="async"></div><p class="mini-brand">${esc(q.brandName)}</p><p class="mini-name">${esc(q.name)}</p><p class="mini-price">${q.soldOut ? 'Agotado' : esc(q.priceText)}</p></a>`;
+  const miniCard = q => `<a class="mini${q.soldOut ? ' agotado' : ''}" href="#/product/${q.slug}"><div class="mini-img">${imgLigera(q.mainSrc, 'alt="" loading="lazy" decoding="async"')}</div><p class="mini-brand">${esc(q.brandName)}</p><p class="mini-name">${esc(q.name)}</p><p class="mini-price">${q.soldOut ? 'Agotado' : esc(q.priceText)}</p></a>`;
 
   function volverBtn() {
     const b = $('#pdpBack', pdpEl);
@@ -3477,11 +3625,17 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
         <div class="pdp-media">
           <div class="gal">
             <div class="gal-track" id="galTrack" tabindex="0" aria-label="Fotos del producto">
-              ${imgs.map((src, i) => `<div class="gal-item"><img src="${esc(src)}" alt="${esc(p.name)} — foto ${i + 1} de ${imgs.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></div>`).join('')}
+              ${imgs.map((src, i) => {
+                const attrs = `alt="${esc(p.name)} — foto ${i + 1} de ${imgs.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"`;
+                const ph = fotoMini(src);
+                return ph
+                  ? `<div class="gal-item"><img class="ph" src="${esc(ph)}" alt=""${i > 1 ? ' loading="lazy"' : ''} decoding="async"><img class="full" src="${esc(src)}" data-orig="${esc(src)}" ${attrs}></div>`
+                  : `<div class="gal-item"><img src="${esc(src)}" data-orig="${esc(src)}" ${attrs}></div>`;
+              }).join('')}
             </div>
             ${varias ? `<button class="gal-arrow prev" type="button" aria-label="Foto anterior">${ICON.left}</button><button class="gal-arrow next" type="button" aria-label="Foto siguiente">${ICON.right}</button><div class="gal-dots" aria-hidden="true">${imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}
           </div>
-          ${varias ? `<div class="gal-thumbs">${imgs.map((src, i) => `<button class="thumb${i ? '' : ' on'}" type="button" data-i="${i}" aria-label="Ver foto ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+          ${varias ? `<div class="gal-thumbs">${imgs.map((src, i) => `<button class="thumb${i ? '' : ' on'}" type="button" data-i="${i}" aria-label="Ver foto ${i + 1}">${imgLigera(src, 'alt="" loading="lazy" decoding="async"')}</button>`).join('')}</div>` : ''}
         </div>
         <div class="pdp-info">
           <p class="pdp-eyebrow">${esc(p.brandName)}${p.collection ? ' · ' + esc(cap(p.collection)) : ''}</p>
@@ -3503,7 +3657,13 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
     const track = $('#galTrack', pdpEl);
     const items = $$('.gal-item', track), dots = $$('.gal-dots i', pdpEl), thumbs = $$('.thumb', pdpEl);
     let actual = 0, raf = 0;
-    const marcar = i => { actual = i; dots.forEach((d, j) => d.classList.toggle('on', j === i)); thumbs.forEach((t, j) => t.classList.toggle('on', j === i)); };
+    // la foto siguiente se pide antes de que el cliente deslice (así no aparece en blanco)
+    const precargar = i => { if (items[i]) $$('img', items[i]).forEach(im => { if (im.loading === 'lazy') im.loading = 'eager'; }); };
+    const marcar = i => { actual = i; dots.forEach((d, j) => d.classList.toggle('on', j === i)); thumbs.forEach((t, j) => t.classList.toggle('on', j === i)); precargar(i + 1); };
+    $$('.full', track).forEach((im, k) => {
+      const listo = () => { im.classList.add('ok'); if (k === 0) precargar(1); };
+      if (im.complete && im.naturalWidth) listo(); else im.addEventListener('load', listo);
+    });
     const irA = (i, suave = true) => {
       i = Math.max(0, Math.min(items.length - 1, i));
       track.scrollTo({ left: i * track.clientWidth, behavior: suave ? 'smooth' : 'auto' });
@@ -3604,33 +3764,6 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
     window.scrollTo(0, 0);
   }
 
-  // Página de promoción (#/promo) — mismo contenido que antes, con el nuevo diseño
-  function verPromo() {
-    view = 'detail';
-    tienda.hidden = true;
-    pdpEl.hidden = false;
-    buybar.hidden = true;
-    document.body.classList.add('in-pdp');
-    document.title = 'Promoción | Sport Imports';
-    const msg = 'Hola! Quiero reservar la PROMO 1800 Bs (Superman M + Batman compresiva M).';
-    pdpEl.innerHTML = `
-      <div class="wrap pdp-top"><button class="back" type="button" id="pdpBack">${ICON.left}<span>Volver</span></button></div>
-      <section class="wrap promo-page">
-        <p class="pdp-eyebrow">Promoción activa</p>
-        <h1 class="pdp-title">Promo 1900 Bs</h1>
-        <div class="promo-items">
-          <figure class="promo-item"><img src="supermancompressionteesred.jpeg" alt="Superman Compression Tee" loading="lazy" decoding="async"><figcaption><strong>Superman Compression Tee</strong><span>Talla M — Rojo o Negro</span></figcaption></figure>
-          <figure class="promo-item"><img src="bclb.jpeg" alt="Batman Compression Longsleeve" loading="lazy" decoding="async"><figcaption><strong>Batman Compression Longsleeve</strong><span>Talla M — Negro o Gris</span></figcaption></figure>
-        </div>
-        <h2 class="promo-inc">Incluye:</h2>
-        <ul class="promo-list"><li>Superman Compression Tee (Talla M)</li><li>Batman Compression Longsleeve (Talla M)</li></ul>
-        <p class="promo-note"><b>Nota:</b> Stock sujeto a disponibilidad. Reserva por WhatsApp.</p>
-        <a class="btn btn-wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${ICON.wa}<span>Reservar por WhatsApp</span></a>
-      </section>`;
-    volverBtn();
-    window.scrollTo(0, 0);
-  }
-
   /* =========================================================
      8) Buscador
      ========================================================= */
@@ -3657,16 +3790,17 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
   function buscar() {
     const q = searchInput.value.trim();
     searchClear.hidden = !searchInput.value;
-    if (q === state.q) return;
+    if (q === state.q && view === 'shop') return;
     const primera = !state.q && !!q;
     state.q = q;
     if (view !== 'shop' || state.brand || state.cat || state.collection || state.favs) {
       state.brand = state.cat = state.collection = null;
       state.favs = false;
-      listKey = '#/';
-      if (location.hash && location.hash !== '#/') history.replaceState(null, '', '#/');
       verTienda();
     }
+    // la búsqueda queda en la dirección: al volver de un producto se ve la misma lista
+    listKey = q ? '#/buscar/' + encodeURIComponent(q) : '#/';
+    if ((location.hash || '#/') !== listKey) history.replaceState(null, '', listKey);
     state.showSold = false;
     renderList();
     if (primera || !q) hacerScroll('catalogo');
@@ -3714,6 +3848,123 @@ Estos pants están confeccionados con una mezcla premium de 92 % algodón, 6 % e
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarBusqueda(); cerrarMenu(); } });
   const mqEscritorio = window.matchMedia('(min-width: 900px)');
   if (mqEscritorio.addEventListener) mqEscritorio.addEventListener('change', e => { if (e.matches) cerrarMenu(); });
+
+  /* =========================================================
+     Carrusel "Lo nuevo": avanza solo cada 5,5 s, con puntos y pausa
+     ========================================================= */
+  // Cuenta regresiva de las fechas (data-fecha="2026-12-11")
+  const diasHasta = iso => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+    if (!m) return null;
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    return Math.round((new Date(+m[1], m[2] - 1, +m[3]) - hoy) / 864e5);
+  };
+  $$('.promo-pill[data-fecha]').forEach(el => {
+    const d = diasHasta(el.dataset.fecha);
+    if (d == null) return;
+    el.textContent = d > 1 ? `Faltan ${d} días` : d === 1 ? 'Mañana' : d === 0 ? 'Hoy' : 'Ya disponible';
+    el.classList.toggle('ya', d < 0);
+  });
+
+  (function carrusel() {
+    const shelf = $('#promoShelf'), ctrl = $('#promoCtrl');
+    if (!shelf || !ctrl) return;
+    const cards = $$('.promo', shelf);
+    if (cards.length < 2) return;
+    const INTERVALO = 5500;
+    const quieto = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let activo = 0, sonando = !quieto, visible = false, timer = 0, raf = 0, propio = false, tPropio = 0;
+
+    const ICO_PAUSA = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>';
+    const ICO_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg>';
+    ctrl.innerHTML = `<div class="pdots" role="group" aria-label="Elegir anuncio">${cards.map((c, i) => {
+      const t = $('h3', c);
+      return `<button class="pdot" type="button" aria-label="${esc((t ? t.textContent : 'Anuncio') + ` (${i + 1} de ${cards.length})`)}"><span></span></button>`;
+    }).join('')}</div><button class="pplay" type="button">${ICO_PAUSA}${ICO_PLAY}</button>`;
+    ctrl.style.setProperty('--t', INTERVALO / 1000 + 's');
+    ctrl.hidden = false;
+    promos.classList.add('carrusel-on');
+    const puntos = $$('.pdot', ctrl), play = $('.pplay', ctrl);
+
+    const centro = i => cards[i].offsetLeft + cards[i].offsetWidth / 2 - shelf.clientWidth / 2;
+    function marcar(i) {
+      activo = i;
+      cards.forEach((c, j) => c.classList.toggle('on', j === i));
+      puntos.forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      // la imagen del anuncio siguiente se pide antes de que llegue
+      const sig = $('img', cards[(i + 1) % cards.length]);
+      if (sig && sig.loading === 'lazy') sig.loading = 'eager';
+    }
+    function programar() {
+      clearTimeout(timer);
+      const corre = sonando && visible && !document.hidden;
+      ctrl.classList.toggle('playing', corre);
+      play.setAttribute('aria-label', sonando ? 'Pausar el carrusel' : 'Reproducir el carrusel');
+      const d = puntos[activo];
+      d.classList.remove('run');
+      if (corre) {
+        void d.offsetWidth; // reinicia la barrita de progreso
+        d.classList.add('run');
+        timer = setTimeout(() => ir(activo + 1), INTERVALO);
+      }
+    }
+    function ir(i) {
+      i = (i + cards.length) % cards.length;
+      propio = true;
+      clearTimeout(tPropio);
+      tPropio = setTimeout(() => { propio = false; }, 1000);
+      shelf.scrollTo({ left: centro(i), behavior: quieto ? 'auto' : 'smooth' });
+      marcar(i);
+      programar();
+    }
+    function pausar() { if (sonando) { sonando = false; programar(); } }
+
+    // El cliente toma el control: se pausa (puede volver a darle play)
+    shelf.addEventListener('pointerdown', pausar, { passive: true });
+    shelf.addEventListener('touchstart', pausar, { passive: true });
+    shelf.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pausar(); }, { passive: true });
+    puntos.forEach((d, j) => d.addEventListener('click', () => { pausar(); ir(j); }));
+    play.addEventListener('click', () => {
+      sonando = !sonando;
+      if (sonando) ir(activo + 1); else programar();
+    });
+    // Tocar un anuncio de costado lo trae al centro (el del centro abre su enlace)
+    cards.forEach((c, j) => c.addEventListener('click', e => {
+      if (j === activo) return;
+      e.preventDefault();
+      pausar();
+      ir(j);
+    }));
+    // Al deslizar con el dedo se actualiza el punto activo
+    shelf.addEventListener('scroll', () => {
+      if (propio) return; // el carrusel se está moviendo solo
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const c = shelf.scrollLeft + shelf.clientWidth / 2;
+        let mejor = activo, dist = Infinity;
+        cards.forEach((card, j) => {
+          const dd = Math.abs(card.offsetLeft + card.offsetWidth / 2 - c);
+          if (dd < dist) { dist = dd; mejor = j; }
+        });
+        if (shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2) mejor = cards.length - 1;
+        if (mejor !== activo) { marcar(mejor); programar(); }
+      });
+    }, { passive: true });
+    shelf.addEventListener('scrollend', () => { propio = false; });
+    // Solo avanza cuando se ve en pantalla
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        const v = en.isIntersecting && en.intersectionRatio >= 0.5;
+        if (v !== visible) { visible = v; programar(); }
+      }, { threshold: [0, 0.5, 1] }).observe(shelf);
+    } else visible = true;
+    document.addEventListener('visibilitychange', programar);
+    let tRes = 0;
+    window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => shelf.scrollTo({ left: centro(activo) }), 150); });
+    marcar(0);
+    programar();
+  })();
 
   /* =========================================================
      10) Detalles finales
